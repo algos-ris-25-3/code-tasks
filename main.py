@@ -189,3 +189,30 @@ def mst_boruvka(
             raise ValueError("Граф несвязный: остовное дерево не существует.")
 
     return tree_edges
+
+
+def main() -> None:
+    """Показывает работу трёх алгоритмов на одном графе."""
+    vertex_count = 4
+    edges = [(0, 1, 1), (2, 3, 1), (1, 2, 2), (0, 2, 3), (0, 3, 4)]
+    algorithms = (
+        ("Краскал", mst_kruskal),
+        ("Прим", mst_prim),
+        ("Борувка", mst_boruvka),
+    )
+
+    print(f"Число вершин: {vertex_count}")
+    print(f"Рёбра графа (начало, конец, вес): {edges}")
+
+    for name, algorithm in algorithms:
+        tree_edges = algorithm(vertex_count, edges)
+        if tree_edges is None:
+            print(f"{name}: алгоритм ещё не реализован.")
+            continue
+
+        total_weight = sum(weight for _, _, weight in tree_edges)
+        print(f"{name}: рёбра {tree_edges}; суммарный вес {total_weight}.")
+
+
+if __name__ == "__main__":
+    main()
